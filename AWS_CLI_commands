@@ -1,0 +1,17 @@
+#check EC2 instances across all AWS regions
+for region in $(aws ec2 describe-regions --query 'Regions[].RegionName' --output text)
+do
+  echo "===== $region ====="
+  aws ec2 describe-instances \
+    --region $region \
+    --query 'Reservations[].Instances[].[InstanceId,State.Name,InstanceType]' \
+    --output table
+done
+
+#check Elastic IPs
+
+for region in $(aws ec2 describe-regions --query 'Regions[].RegionName' --output text)
+do
+  echo $region
+  aws ec2 describe-addresses --region $region
+done
