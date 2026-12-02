@@ -1,0 +1,124 @@
+EC2
+
+When you launch an EC2 instance AWS must:
+
+Find a physical server in a data center
+Allocate CPU cores
+Allocate RAM
+Allocate storage
+Configure networking
+Configure hypervisor isolation
+Attach EBS volumes
+Update monitoring systems
+
+All this happens in seconds.
+
+This is the real magic.
+
+
+
+S3
+
+S3 looks simple:
+
+Shell
+aws s3 cp file.csv s3://mybucket/
+ 
+
+But behind the scenes AWS must:
+
+Replicate data across multiple devices
+Maintain 11 nines durability
+99.999999999%
+
+Handle billions of objects
+Detect disk failures
+Re-replicate automatically
+Maintain metadata indexes
+Support massive parallel reads/writes
+
+This engineering is the true value.
+
+
+
+
+DynamoDB
+
+You create a table in seconds.
+
+Behind the scenes AWS must:
+
+Partition data
+Rebalance hot partitions
+Replicate data
+Handle node failures
+Scale to millions of TPS
+
+The customer never sees any of this complexity.
+
+
+
+EMR
+
+You click:
+
+Plain Text
+Create Cluster
+
+AWS:
+
+Creates EC2 fleet
+Configures Hadoop
+Configures Spark
+Sets up YARN
+Configures networking
+Sets up monitoring
+Joins nodes to cluster
+
+You get a Spark cluster in minutes.
+
+Imagine doing this manually on 50 Linux servers.
+
+
+
+
+The real beauty of cloud
+
+Before cloud:
+
+Plain Text
+Need 100 servers
+↓
+Purchase hardware
+↓
+Wait 2 months
+↓
+Rack and stack
+↓
+Install OS
+↓
+Configure network
+↓
+Install software
+
+
+
+The beauty is that AWS transformed:
+
+Plain Text
+Physical servers
+Storage arrays
+Network switches
+Data centers
+
+into
+
+Plain Text
+APIs
+
+Everything becomes programmable.
+
+
+AWS hid millions of lines of distributed systems, networking, operating system, virtualization, and storage engineering behind a few API requests.
+
+
