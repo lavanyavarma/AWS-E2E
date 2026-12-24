@@ -1,0 +1,14 @@
+Q1) Importance of siver layer 
+where technical correctness meets business correctness 
+1. Deduplication 
+define unique keys and deterministic rules to ensure consistent results during retries and reprocessing 
+2. Conformance 
+Standardize not just data formats but alos business definitions across source systems 
+3. type casting 
+handle decimal precision , time zones and invalid values explicitly . successfull casting doenst always mean correct data 
+4. Change history 
+Preserve hsitorical context where required . use SCD type 2 when business requirements justify it 
+5.key Mapping 
+Resolve identies across source systems without incorrectly merging unrelated entities 
+6.Reference Joins 
+Validate lookup key uniqueness and join conditions to prevent row multification 
